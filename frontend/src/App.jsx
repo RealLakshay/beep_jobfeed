@@ -12,6 +12,8 @@ function formatDate(date) {
 }
 
 function JobCard({ job }) {
+  const [comingSoon, setComingSoon] = useState(false);
+
   return (
     <article className="job-card">
       <div className="job-card__topline">
@@ -24,9 +26,13 @@ function JobCard({ job }) {
         <span aria-hidden="true">·</span>
         <span>Posted {formatDate(job.posted_on)}</span>
       </div>
-      <a className="job-link" href={job.url} target="_blank" rel="noreferrer">
-        View role <span aria-hidden="true">↗</span>
-      </a>
+      <button
+        className="job-link"
+        onClick={() => setComingSoon(true)}
+        type="button"
+      >
+        {comingSoon ? "Coming soon" : <>View role <span aria-hidden="true">↗</span></>}
+      </button>
     </article>
   );
 }

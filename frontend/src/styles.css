@@ -332,10 +332,14 @@ p {
   align-items: center;
   gap: 6px;
   margin-top: 21px;
+  padding: 0;
+  border: 0;
   color: var(--green);
+  background: transparent;
   text-decoration: none;
   font-size: 12px;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .job-link:hover {

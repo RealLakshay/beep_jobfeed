@@ -34,7 +34,7 @@ const jobs = [
 ];
 
 describe("job feed page", () => {
-  it("shows fresher jobs only, newest first, with role links", () => {
+  it("shows fresher jobs only, newest first, with coming-soon role buttons", () => {
     render(<App jobs={jobs} />);
 
     const cards = screen.getAllByRole("article");
@@ -42,9 +42,20 @@ describe("job feed page", () => {
     expect(within(cards[0]).getByRole("heading", { name: "Frontend Developer" })).toBeTruthy();
     expect(within(cards[1]).getByRole("heading", { name: "Data Analyst" })).toBeTruthy();
     expect(screen.queryByText("Senior Analyst")).toBeNull();
-    expect(
-      within(cards[0]).getByRole("link", { name: /view role/i }).getAttribute("href"),
-    ).toBe("https://example.com/developer");
+    expect(within(cards[0]).getByRole("button", { name: /view role/i })).toBeTruthy();
+  });
+
+  it("shows Coming soon when any role button is clicked without navigating away", () => {
+    render(<App jobs={jobs} />);
+
+    const roleButtons = screen.getAllByRole("button", { name: /view role/i });
+    expect(roleButtons).toHaveLength(2);
+
+    fireEvent.click(roleButtons[0]);
+    fireEvent.click(screen.getByRole("button", { name: /view role/i }));
+
+    expect(screen.getAllByRole("button", { name: "Coming soon" })).toHaveLength(2);
+    expect(screen.queryByRole("link", { name: /view role/i })).toBeNull();
   });
 
   it("filters cards when a city is selected", () => {
