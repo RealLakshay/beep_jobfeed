@@ -1,4 +1,4 @@
-# job-feed-starter (practice repo for a hiring task)
+# job-feed-starter 
 
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
 
